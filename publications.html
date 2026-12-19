@@ -35,9 +35,9 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)
 .brand{font:400 26px Righteous,sans-serif;color:light-dark(#0b1f4b,#eaf6f8);text-decoration:none;display:flex;align-items:center;gap:10px}
 .brand svg{flex:none}
 nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px;white-space:nowrap;color:var(--soft)}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:16px;white-space:nowrap;color:var(--soft);flex:none}
 nav a:hover{color:var(--ink);background:var(--eo2)}
-@media(max-width:760px){nav{margin-left:0;width:100%}}
+@media(max-width:760px){nav{margin-left:-10px;width:calc(100% + 20px);flex-wrap:wrap;overflow:visible;gap:2px 0}nav a{padding:8px 10px}header{position:static}}
 </style>
 <header>
   <div class="wrap">
