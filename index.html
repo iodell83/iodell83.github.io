@@ -65,7 +65,17 @@ nav a:hover{color:var(--ink);background:var(--eo2)}
 :root[data-theme=dark] .btn{background:var(--ac);color:#081633}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--ac);color:#081633}}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid currentColor}
-.skin{width:100%;height:auto;display:block;border-radius:18px 18px 0 0}
+.skin{width:100%;height:auto;display:block}
+.slides{position:relative;aspect-ratio:640/470;border-radius:18px 18px 0 0;overflow:hidden;background:#fff}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s;display:grid;place-items:center}
+.slide.on{opacity:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px 12px 60px}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 12px;background:#0b1f4b;color:#fff;font-size:14px;line-height:1.35}
+.dots{position:absolute;right:10px;top:10px;display:flex;gap:2px;z-index:2;padding:2px 6px;border-radius:999px;background:rgba(11,31,75,.75)}
+.dots button{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots button[aria-current=true]::before{background:#3fe0ee}
+
 .skin text{font:600 26px Inter,sans-serif;fill:#0b1f3a;paint-order:stroke;stroke:#fffbe8;stroke-width:5px;stroke-linejoin:round}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 </style>
@@ -77,7 +87,8 @@ nav a:hover{color:var(--ink);background:var(--eo2)}
       <p>We study how immune cells talk to fibroblasts and keratinocytes to set off fibrosis in scleroderma and sclerotic graft-versus-host disease — and we use what we learn to build new therapies.</p>
       <div class="cta"><a class="btn" href="#research">Our research</a><a class="btn alt" href="#join">Join the lab</a></div>
     </div>
-    <svg class="skin" viewBox="0 0 640 470" role="img" aria-labelledby="skinT">
+    <div class="slides" id="slides" role="region" aria-roledescription="carousel" aria-label="Lab images">
+      <div class="slide on"><svg class="skin" viewBox="0 0 640 470" role="img" aria-labelledby="skinT">
       <title id="skinT">Cross-section of skin: keratinocytes in the epidermis, and in the dermis a dendritic cell (EREG) and keratinocytes (TGF-α) signalling through EGFR to fibroblasts that lay down collagen</title>
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#fff5d1"/></linearGradient>
@@ -141,7 +152,12 @@ nav a:hover{color:var(--ink);background:var(--eo2)}
         <text x="392" y="342">Fibroblast (EGFR)</text>
         <text x="412" y="460">Excess collagen</text><text x="352" y="204" style="fill:#0b4a5a">TGF-α</text>
       </g>
-    </svg>
+    </svg></div>
+      <figure class="slide" aria-hidden="true"><img src="photos/ereg-cosmx.png" alt="CosMx spatial transcriptomics maps of skin under isotype IgG control and EREG neutralizing antibody, colored by cell type with FN1, IL1B, TIMP1, MMP1 and MMP2 transcripts" loading="lazy"><figcaption>CosMx spatial transcriptomics: isotype IgG control vs. EREG neutralizing antibody (hNAb)</figcaption></figure>
+      <figure class="slide" aria-hidden="true"><img src="photos/krt16-tgfa.jpg" alt="Immunofluorescence of epidermis for KRT16 in red and TGF-alpha in green in healthy, systemic sclerosis, lupus and hidradenitis suppurativa skin" loading="lazy"><figcaption>KRT16 (red) and TGF-α (green) in the epidermis: healthy, SSc, lupus and HS skin</figcaption></figure>
+      <figure class="slide" aria-hidden="true"><img src="photos/fibroblasts-egfr-mito.jpg" alt="Cultured dermal fibroblasts from a scleroderma patient stained for EGFR in green and mitochondria in red" loading="lazy"><figcaption>EGFR (green) and mitochondria (red) in cultured dermal fibroblasts from a scleroderma patient</figcaption></figure>
+      <div class="dots" id="dots"><button type="button" aria-label="Show skin diagram" aria-current="true"></button><button type="button" aria-label="Show spatial transcriptomics image"></button><button type="button" aria-label="Show KRT16 and TGF-α staining"></button><button type="button" aria-label="Show fibroblast EGFR staining"></button></div>
+    </div>
   </div>
 </section>
 
@@ -310,6 +326,13 @@ footer .small{font-size:14px;color:#9dbccd;border-top:1px solid rgba(255,255,255
 
 <script>
 {
+{const sl=[...document.querySelectorAll('#slides .slide')],db=[...document.querySelectorAll('#dots button')];let i=0,t=null;
+const show=n=>{i=n;sl.forEach((e,k)=>{e.classList.toggle('on',k===n);e.setAttribute('aria-hidden',k!==n)});db.forEach((b,k)=>b.setAttribute('aria-current',k===n))};
+const run=()=>{clearInterval(t);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(()=>show((i+1)%sl.length),5000)};
+db.forEach((b,k)=>b.addEventListener('click',()=>{show(k);run()}));
+const box=document.getElementById('slides');box.addEventListener('mouseenter',()=>clearInterval(t));box.addEventListener('mouseleave',run);box.addEventListener('focusin',()=>clearInterval(t));box.addEventListener('focusout',run);
+run()}
+
 const K={},sv=(t,a)=>'<'+t+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>';
 const B=[[[0,150],[120,120],[200,175],[320,148]],[[320,148],[440,160],[520,120],[640,150]]],pts=[];
 B.forEach(b=>{for(let i=0;i<=200;i++){const t=i/200,u=1-t;pts.push([0,1].map(k=>u*u*u*b[0][k]+3*u*u*t*b[1][k]+3*u*t*t*b[2][k]+t*t*t*b[3][k]))}});
